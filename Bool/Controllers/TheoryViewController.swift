@@ -1,228 +1,94 @@
 import UIKit
 
+/// Контроллер каталога тем теории
 class TheoryViewController: UIViewController {
     
-    @IBOutlet weak var theoryTextView: UITextView!
+    // MARK: - IBOutlets
+    @IBOutlet weak var titleLabel: UILabel!
+    @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var exitButton: UIButton!
     
+    // MARK: - Свойства
+    private var topics: [TheoryTopic] = []
+    private var selectedTopic: TheoryTopic?
+    
+    // MARK: - Жизненный цикл
+    
     override func viewDidLoad() {
-        overrideUserInterfaceStyle = .light
         super.viewDidLoad()
-        exitButton.layer.cornerRadius = 10
-        setupTheoryText()
+        overrideUserInterfaceStyle = .light
+        view.backgroundColor = .white
+        
+        exitButton?.layer.cornerRadius = 10
+        loadData()
+        setupTableView()
     }
     
-    private func setupTheoryText() {
-        let theoryText = """
-        ОСНОВЫ БУЛЕВОЙ АЛГЕБРЫ
-        
-        Булева алгебра — это раздел математики, который работает с логическими значениями: ИСТИНА (True, 1) и ЛОЖЬ (False, 0).
-        
-        
-        1. БУЛЕВЫ ПЕРЕМЕННЫЕ
-        
-        Булева переменная может принимать только два значения:
-        - True (Истина, 1)
-        - False (Ложь, 0)
-        
-        
-        2. ОСНОВНЫЕ ЛОГИЧЕСКИЕ ОПЕРАЦИИ
-        
-        - ОПЕРАЦИЯ AND (И, Конъюнкция, ∧)
-        
-        Результат равен True ТОЛЬКО когда оба операнда равны True.
-        
-        Таблица истинности:
-        A = False, B = False → False
-        A = False, B = True  → False
-        A = True,  B = False → False
-        A = True,  B = True  → True
-        
-        Пример: "Солнце светит И идет дождь" — истинно только если оба условия выполняются.
-        
-        
-        - ОПЕРАЦИЯ OR (ИЛИ, Дизъюнкция, ∨)
-        
-        Результат равен True, если хотя бы один операнд равен True.
-        
-        Таблица истинности:
-        A = False, B = False → False
-        A = False, B = True  → True
-        A = True,  B = False → True
-        A = True,  B = True  → True
-        
-        Пример: "Я куплю яблоки ИЛИ груши" — истинно, если куплю хотя бы что-то одно.
-        
-        
-        - ОПЕРАЦИЯ NOT (НЕ, Отрицание, ¬, ~)
-        
-        Инвертирует значение: False → True, True → False.
-        
-        Таблица истинности:
-        A = False → True
-        A = True  → False
-        
-        Пример: "НЕ идет дождь" — истинно, если дождя нет.
-        
-        
-        3. ДОПОЛНИТЕЛЬНЫЕ ОПЕРАЦИИ
-        
-        - XOR (Исключающее ИЛИ, ⊕)
-        
-        Результат True, когда операнды РАЗЛИЧНЫ.
-        
-        Таблица истинности:
-        A = False, B = False → False
-        A = False, B = True  → True
-        A = True,  B = False → True
-        A = True,  B = True  → False
-        
-        Пример: "Либо ты, либо я" — истинно, если только один из нас.
-        
-        
-        - NAND (Штрих Шеффера, ↑)
-        
-        Отрицание AND: NAND = NOT (A AND B)
-        
-        Таблица истинности:
-        A = False, B = False → True
-        A = False, B = True  → True
-        A = True,  B = False → True
-        A = True,  B = True  → False
-        
-        
-        - NOR (Стрелка Пирса, ↓)
-        
-        Отрицание OR: NOR = NOT (A OR B)
-        
-        Таблица истинности:
-        A = False, B = False → True
-        A = False, B = True  → False
-        A = True,  B = False → False
-        A = True,  B = True  → False
-        
-        
-        - ИМПЛИКАЦИЯ (→, if...then)
-        
-        A → B означает "Если A, то B". Ложна только когда A истинно, а B ложно.
-        
-        Таблица истинности:
-        A = False, B = False → True
-        A = False, B = True  → True
-        A = True,  B = False → False
-        A = True,  B = True  → True
-        
-        Пример: "Если идет дождь, то я возьму зонт" — ложно только если дождь идет, а зонта нет.
-        
-        
-        - ЭКВИВАЛЕНТНОСТЬ (↔, ≡, if and only if)
-        
-        A ↔ B означает "A тогда и только тогда, когда B". Истинна, когда A и B одинаковы.
-        
-        Таблица истинности:
-        A = False, B = False → True
-        A = False, B = True  → False
-        A = True,  B = False → False
-        A = True,  B = True  → True
-        
-        
-        4. ЗАКОНЫ БУЛЕВОЙ АЛГЕБРЫ
-        
-        - Законы идемпотентности:
-        • A ∧ A = A
-        • A ∨ A = A
-        
-        - Законы коммутативности:
-        • A ∧ B = B ∧ A
-        • A ∨ B = B ∨ A
-        
-        - Законы ассоциативности:
-        • (A ∧ B) ∧ C = A ∧ (B ∧ C)
-        • (A ∨ B) ∨ C = A ∨ (B ∨ C)
-        
-        
-        -Законы дистрибутивности:
-        • A ∧ (B ∨ C) = (A ∧ B) ∨ (A ∧ C)
-        • A ∨ (B ∧ C) = (A ∨ B) ∧ (A ∨ C)
-        
-        - Законы поглощения:
-        • A ∧ (A ∨ B) = A
-        • A ∨ (A ∧ B) = A
-        
-        - Законы де Моргана:
-        • ¬(A ∧ B) = ¬A ∨ ¬B
-        • ¬(A ∨ B) = ¬A ∧ ¬B
-        
-        - Закон исключенного третьего:
-        • A ∨ ¬A = True
-        
-        - Закон противоречия:
-        • A ∧ ¬A = False
-        
-        - Закон двойного отрицания:
-        • ¬(¬A) = A
-        
-        
-        5. ПОРЯДОК ВЫПОЛНЕНИЯ ОПЕРАЦИЙ
-        
-        Приоритет операций (от высшего к низшему):
-        1. NOT (¬) — отрицание
-        2. AND (∧) — конъюнкция
-        3. OR (∨) — дизъюнкция
-        4. XOR (⊕), NAND (↑), NOR (↓) — остальные операции
-        5. →, ↔ — импликация и эквивалентность
-        
-        Для изменения порядка используются скобки ().
-        
-        Пример: ¬A ∧ B ∨ C = ((¬A) ∧ B) ∨ C
-        
-        
-        6. ТАБЛИЦЫ ИСТИННОСТИ
-        
-        Таблица истинности показывает все возможные комбинации входных значений и соответствующий результат.
-        
-        Для n переменных таблица содержит 2ⁿ строк.
-        
-        Пример для двух переменных (A AND B):
-        • 0 0 → 0
-        • 0 1 → 0
-        • 1 0 → 0
-        • 1 1 → 1
-        
-        
-        7. НОРМАЛЬНЫЕ ФОРМЫ
-        
-        - СДНФ (Совершенная дизъюнктивная нормальная форма)
-        • Дизъюнкция (OR) полных конъюнкций (AND)
-        • Каждая конъюнкция содержит все переменные
-        • Используется для единичных значений функции
-        
-        - СКНФ (Совершенная конъюнктивная нормальная форма)
-        • Конъюнкция (AND) полных дизъюнкций (OR)
-        • Каждая дизъюнкция содержит все переменные
-        • Используется для нулевых значений функции
-        
-        
-        8. ПРИМЕНЕНИЕ В КОМПЬЮТЕРНЫХ НАУКАХ
-        
-        • Проектирование цифровых схем
-        • Разработка микропроцессоров
-        • Оптимизация запросов к базам данных
-        • Искусственный интеллект и экспертные системы
-        • Криптография
-        • Поисковые алгоритмы
-        
-        
-        - Интересный факт:
-        Любую логическую функцию можно реализовать используя только операцию NAND (или только NOR). Это свойство называется функциональной полнотой.
-        """
-        
-        theoryTextView.text = theoryText
-        theoryTextView.isEditable = false
-        theoryTextView.font = UIFont.systemFont(ofSize: 16)
+    private func loadData() {
+        topics = TheoryRepository.shared.topics
     }
+    
+    private func setupTableView() {
+        tableView?.delegate = self
+        tableView?.dataSource = self
+        tableView?.backgroundColor = .white
+        tableView?.separatorStyle = .singleLine
+        tableView?.rowHeight = 76
+    }
+    
+    // MARK: - IBActions
     
     @IBAction func exitButtonTapped(_ sender: UIButton) {
         dismiss(animated: true)
+    }
+    
+    // MARK: - Навигация
+    
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == "showTheoryDetail",
+           let detailVC = segue.destination as? TheoryDetailViewController {
+            detailVC.topic = selectedTopic
+        }
+    }
+}
+
+// MARK: - UITableViewDataSource, UITableViewDelegate
+
+extension TheoryViewController: UITableViewDataSource, UITableViewDelegate {
+    
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return topics.count
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let identifier = "TheoryTopicCell"
+        var cell = tableView.dequeueReusableCell(withIdentifier: identifier)
+        if cell == nil {
+            cell = UITableViewCell(style: .subtitle, reuseIdentifier: identifier)
+        }
+        
+        let topic = topics[indexPath.row]
+        
+        cell?.textLabel?.text = topic.title
+        cell?.textLabel?.font = UIFont(name: "Copperplate", size: 17) ?? UIFont.systemFont(ofSize: 17, weight: .semibold)
+        cell?.textLabel?.textColor = .black
+        cell?.textLabel?.numberOfLines = 1
+        
+        cell?.detailTextLabel?.text = topic.subtitle
+        cell?.detailTextLabel?.font = UIFont.systemFont(ofSize: 13, weight: .regular)
+        cell?.detailTextLabel?.textColor = .systemGray
+        cell?.detailTextLabel?.numberOfLines = 2
+        
+        cell?.accessoryType = .disclosureIndicator
+        cell?.backgroundColor = .white
+        cell?.selectionStyle = .default
+        
+        return cell ?? UITableViewCell()
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
+        selectedTopic = topics[indexPath.row]
+        performSegue(withIdentifier: "showTheoryDetail", sender: nil)
     }
 }

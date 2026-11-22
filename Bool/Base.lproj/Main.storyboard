@@ -221,12 +221,16 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gd6-n2-kWP">
-                                <rect key="frame" x="108" y="740" width="177" height="51"/>
+                                <rect key="frame" x="108" y="746" width="177" height="48"/>
                                 <color key="backgroundColor" name="AccentColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="177" id="gd6-n2-c01"/>
+                                    <constraint firstAttribute="height" constant="48" id="gd6-n2-c02"/>
+                                </constraints>
                                 <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Выйти">
-                                    <fontDescription key="titleFontDescription" name="Copperplate" family="Copperplate" pointSize="36"/>
+                                    <fontDescription key="titleFontDescription" name="Copperplate" family="Copperplate" pointSize="30"/>
                                     <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 </buttonConfiguration>
                                 <connections>
@@ -234,47 +238,109 @@
                                 </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Теория" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="znE-E7-X9q">
-                                <rect key="frame" x="46" y="91" width="301" height="21"/>
+                                <rect key="frame" x="20" y="79" width="353" height="36"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="21" id="8y1-T1-jfR"/>
+                                    <constraint firstAttribute="height" constant="36" id="znE-E7-c01"/>
                                 </constraints>
-                                <fontDescription key="fontDescription" name="Copperplate" family="Copperplate" pointSize="36"/>
+                                <fontDescription key="fontDescription" name="Copperplate" family="Copperplate" pointSize="32"/>
                                 <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="..." textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="4FN-t1-6xI">
-                                <rect key="frame" x="46" y="165" width="316" height="522"/>
-                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                <fontDescription key="fontDescription" name="Copperplate" family="Copperplate" pointSize="26"/>
-                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
-                            </textView>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="4FN-t1-6xI">
+                                <rect key="frame" x="20" y="131" width="353" height="599"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </tableView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="JqQ-N1-Gck"/>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
-                            <constraint firstItem="gd6-n2-kWP" firstAttribute="leading" secondItem="JqQ-N1-Gck" secondAttribute="leading" constant="107.99999999999999" id="FwW-Ds-CJe"/>
-                            <constraint firstItem="znE-E7-X9q" firstAttribute="top" secondItem="JqQ-N1-Gck" secondAttribute="top" constant="91" id="TRd-g8-bs6"/>
-                            <constraint firstItem="gd6-n2-kWP" firstAttribute="top" secondItem="4FN-t1-6xI" secondAttribute="bottom" constant="53" id="W9n-Yf-S7f"/>
-                            <constraint firstItem="4FN-t1-6xI" firstAttribute="top" secondItem="znE-E7-X9q" secondAttribute="bottom" constant="53" id="aOP-P9-gsA"/>
-                            <constraint firstItem="znE-E7-X9q" firstAttribute="leading" relation="lessThanOrEqual" secondItem="JqQ-N1-Gck" secondAttribute="leading" constant="46" id="fjd-ub-yWh"/>
-                            <constraint firstItem="JqQ-N1-Gck" firstAttribute="bottom" secondItem="gd6-n2-kWP" secondAttribute="bottom" constant="61" id="g5f-T9-oPo"/>
-                            <constraint firstItem="znE-E7-X9q" firstAttribute="centerX" secondItem="gd6-n2-kWP" secondAttribute="centerX" id="pSj-Kf-DHB"/>
-                            <constraint firstItem="znE-E7-X9q" firstAttribute="centerX" secondItem="ZQu-2R-YYb" secondAttribute="centerX" id="piT-9f-WXW"/>
-                            <constraint firstItem="znE-E7-X9q" firstAttribute="leading" secondItem="4FN-t1-6xI" secondAttribute="leading" id="roh-Ob-iMl"/>
-                            <constraint firstItem="JqQ-N1-Gck" firstAttribute="trailing" secondItem="4FN-t1-6xI" secondAttribute="trailing" constant="31" id="wUc-Sq-mlG"/>
+                            <constraint firstItem="znE-E7-X9q" firstAttribute="top" secondItem="JqQ-N1-Gck" secondAttribute="top" constant="20" id="TRd-g8-bs6"/>
+                            <constraint firstItem="znE-E7-X9q" firstAttribute="leading" secondItem="JqQ-N1-Gck" secondAttribute="leading" constant="20" id="roh-Ob-iMl"/>
+                            <constraint firstItem="JqQ-N1-Gck" firstAttribute="trailing" secondItem="znE-E7-X9q" secondAttribute="trailing" constant="20" id="wUc-Sq-mlG"/>
+                            <constraint firstItem="4FN-t1-6xI" firstAttribute="top" secondItem="znE-E7-X9q" secondAttribute="bottom" constant="16" id="aOP-P9-gsA"/>
+                            <constraint firstItem="4FN-t1-6xI" firstAttribute="leading" secondItem="JqQ-N1-Gck" secondAttribute="leading" constant="20" id="fjd-ub-yWh"/>
+                            <constraint firstItem="JqQ-N1-Gck" firstAttribute="trailing" secondItem="4FN-t1-6xI" secondAttribute="trailing" constant="20" id="piT-9f-WXW"/>
+                            <constraint firstItem="4FN-t1-6xI" firstAttribute="bottom" secondItem="gd6-n2-kWP" secondAttribute="top" constant="-16" id="W9n-Yf-S7f"/>
+                            <constraint firstItem="gd6-n2-kWP" firstAttribute="centerX" secondItem="ZQu-2R-YYb" secondAttribute="centerX" id="pSj-Kf-DHB"/>
+                            <constraint firstItem="JqQ-N1-Gck" firstAttribute="bottom" secondItem="gd6-n2-kWP" secondAttribute="bottom" constant="24" id="g5f-T9-oPo"/>
                         </constraints>
                     </view>
                     <connections>
                         <outlet property="exitButton" destination="gd6-n2-kWP" id="rJ5-RG-oEg"/>
-                        <outlet property="theoryTextView" destination="4FN-t1-6xI" id="qki-LI-DLE"/>
+                        <outlet property="tableView" destination="4FN-t1-6xI" id="qki-LI-DLE"/>
+                        <outlet property="titleLabel" destination="znE-E7-X9q" id="znE-E7-out"/>
+                        <segue destination="THD-SC-sc1" kind="presentation" identifier="showTheoryDetail" modalPresentationStyle="fullScreen" id="THD-SC-sg1"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Zmt-dM-UMY" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="1218" y="-315"/>
+        </scene>
+        <!--Theory Detail View Controller-->
+        <scene sceneID="THD-SC-sc0">
+            <objects>
+                <viewController storyboardIdentifier="TheoryDetailViewController" id="THD-SC-sc1" customClass="TheoryDetailViewController" customModule="Bool" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="THD-SC-vw1">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="THD-SC-btnBack">
+                                <rect key="frame" x="20" y="75" width="80" height="40"/>
+                                <color key="backgroundColor" name="AccentColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="80" id="THD-SC-c01"/>
+                                    <constraint firstAttribute="height" constant="40" id="THD-SC-c02"/>
+                                </constraints>
+                                <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="Назад">
+                                    <fontDescription key="titleFontDescription" name="Copperplate" family="Copperplate" pointSize="18"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="backButtonTapped:" destination="THD-SC-sc1" eventType="touchUpInside" id="THD-SC-acBack"/>
+                                </connections>
+                            </button>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Тема теории" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" minimumScaleFactor="0.59999999999999998" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="THD-SC-lblTitle">
+                                <rect key="frame" x="20" y="127" width="353" height="50"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="50" id="THD-SC-c03"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" name="Copperplate" family="Copperplate" pointSize="22"/>
+                                <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" editable="NO" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="THD-SC-txtContent">
+                                <rect key="frame" x="20" y="189" width="353" height="613"/>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                            </textView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="THD-SC-saf"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="THD-SC-btnBack" firstAttribute="top" secondItem="THD-SC-saf" secondAttribute="top" constant="16" id="THD-SC-c04"/>
+                            <constraint firstItem="THD-SC-btnBack" firstAttribute="leading" secondItem="THD-SC-saf" secondAttribute="leading" constant="20" id="THD-SC-c05"/>
+                            <constraint firstItem="THD-SC-lblTitle" firstAttribute="top" secondItem="THD-SC-btnBack" secondAttribute="bottom" constant="12" id="THD-SC-c06"/>
+                            <constraint firstItem="THD-SC-lblTitle" firstAttribute="leading" secondItem="THD-SC-saf" secondAttribute="leading" constant="20" id="THD-SC-c07"/>
+                            <constraint firstItem="THD-SC-saf" firstAttribute="trailing" secondItem="THD-SC-lblTitle" secondAttribute="trailing" constant="20" id="THD-SC-c08"/>
+                            <constraint firstItem="THD-SC-txtContent" firstAttribute="top" secondItem="THD-SC-lblTitle" secondAttribute="bottom" constant="12" id="THD-SC-c09"/>
+                            <constraint firstItem="THD-SC-txtContent" firstAttribute="leading" secondItem="THD-SC-saf" secondAttribute="leading" constant="20" id="THD-SC-c10"/>
+                            <constraint firstItem="THD-SC-saf" firstAttribute="trailing" secondItem="THD-SC-txtContent" secondAttribute="trailing" constant="20" id="THD-SC-c11"/>
+                            <constraint firstItem="THD-SC-saf" firstAttribute="bottom" secondItem="THD-SC-txtContent" secondAttribute="bottom" constant="16" id="THD-SC-c12"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="backButton" destination="THD-SC-btnBack" id="THD-SC-obBack"/>
+                        <outlet property="contentTextView" destination="THD-SC-txtContent" id="THD-SC-obContent"/>
+                        <outlet property="titleLabel" destination="THD-SC-lblTitle" id="THD-SC-obTitle"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="THD-SC-rsp" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2000" y="-315"/>
         </scene>
         <!--Trainer View Controller-->
         <scene sceneID="X1Y-3t-Zch">
