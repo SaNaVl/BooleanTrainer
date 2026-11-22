@@ -94,6 +94,12 @@ public class NetworkService {
     private let keyUsername = "bool_current_username"
     private let keyBaseURL = "bool_server_base_url"
     
+    #if targetEnvironment(simulator)
+    private let defaultHost = "http://127.0.0.1:8000"
+    #else
+    private let defaultHost = "http://192.168.0.101:8000"
+    #endif
+    
     public init(session: URLSession = .shared) {
         self.session = session
     }
@@ -102,7 +108,16 @@ public class NetworkService {
     
     public var baseURL: String {
         get {
-            return UserDefaults.standard.string(forKey: keyBaseURL) ?? "http://127.0.0.1:8000"
+            if let saved = UserDefaults.standard.string(forKey: keyBaseURL), !saved.isEmpty {
+                #if !targetEnvironment(simulator)
+                // На реальном устройстве 127.0.0.1 указывает на сам телефон, заменяем на IP Mac
+                if saved.contains("127.0.0.1") || saved.contains("localhost") {
+                    return defaultHost
+                }
+                #endif
+                return saved
+            }
+            return defaultHost
         }
         set {
             var url = newValue.trimmingCharacters(in: .whitespacesAndNewlines)

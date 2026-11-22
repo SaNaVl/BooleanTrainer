@@ -123,8 +123,8 @@ final class NetworkServiceTests: XCTestCase {
         XCTAssertEqual(service.baseURL, "http://192.168.1.105:8000")
         
         // Restore default
-        service.baseURL = "http://127.0.0.1:8000"
-        XCTAssertEqual(service.baseURL, "http://127.0.0.1:8000")
+        service.baseURL = "http://192.168.0.101:8000"
+        XCTAssertEqual(service.baseURL, "http://192.168.0.101:8000")
     }
 
     func testAuthPersistence() {

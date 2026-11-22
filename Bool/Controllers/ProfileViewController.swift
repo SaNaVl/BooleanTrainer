@@ -328,6 +328,17 @@ public class ProfileViewController: UIViewController {
         authActionButton.addTarget(self, action: #selector(authActionTapped), for: .touchUpInside)
         logoutButton.addTarget(self, action: #selector(logoutTapped), for: .touchUpInside)
         serverCheckButton.addTarget(self, action: #selector(checkServerTapped), for: .touchUpInside)
+        serverUrlField.addTarget(self, action: #selector(serverUrlChanged), for: .editingChanged)
+        
+        let tap = UITapGestureRecognizer(target: view, action: #selector(UIView.endEditing))
+        tap.cancelsTouchesInView = false
+        view.addGestureRecognizer(tap)
+    }
+    
+    @objc private func serverUrlChanged() {
+        if let newUrl = serverUrlField.text, !newUrl.isEmpty {
+            NetworkService.shared.baseURL = newUrl
+        }
     }
     
     // MARK: - State Management
@@ -379,6 +390,10 @@ public class ProfileViewController: UIViewController {
     }
     
     @objc private func authActionTapped() {
+        if let currentUrl = serverUrlField.text, !currentUrl.isEmpty {
+            NetworkService.shared.baseURL = currentUrl
+        }
+        
         guard let username = usernameTextField.text?.trimmingCharacters(in: .whitespacesAndNewlines), !username.isEmpty,
               let password = passwordTextField.text, !password.isEmpty else {
             showAlert(title: "Ошибка", message: "Пожалуйста, заполните логин и пароль")
