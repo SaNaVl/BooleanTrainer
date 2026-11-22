@@ -11,6 +11,8 @@ class ResultViewController: UIViewController {
     var score = 0
     var totalQuestions = 0
     var userAnswers: [UserAnswer] = []
+    var testMode: String = "trainer"
+    var testDifficulty: String = "medium"
     
     // MARK: - Lifecycle
     override func viewDidLoad() {
@@ -18,6 +20,23 @@ class ResultViewController: UIViewController {
         overrideUserInterfaceStyle = .light
         setupUI()
         exitButton.layer.cornerRadius = 10
+        saveResultToBackendIfNeeded()
+    }
+    
+    private func saveResultToBackendIfNeeded() {
+        guard NetworkService.shared.isLoggedIn else { return }
+        
+        NetworkService.shared.sendResult(
+            mode: testMode,
+            difficulty: testDifficulty,
+            score: score,
+            totalQuestions: totalQuestions
+        ) { [weak self] result in
+            guard let self = self else { return }
+            if case .success = result {
+                self.scoreLabel.text = "Результат: \(self.score) из \(self.totalQuestions) • Сохранено ✓"
+            }
+        }
     }
     
     private func setupUI() {

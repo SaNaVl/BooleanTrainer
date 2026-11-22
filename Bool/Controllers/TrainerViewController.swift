@@ -137,6 +137,12 @@ class TrainerViewController: UIViewController {
                 resultVC.score = score
                 resultVC.totalQuestions = questions.count
                 resultVC.userAnswers = userAnswers
+                resultVC.testMode = "trainer"
+                switch selectedDifficulty {
+                case .easy: resultVC.testDifficulty = "easy"
+                case .medium: resultVC.testDifficulty = "medium"
+                case .hard: resultVC.testDifficulty = "hard"
+                }
             }
         }
     }

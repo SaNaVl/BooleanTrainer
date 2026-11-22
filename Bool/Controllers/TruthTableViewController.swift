@@ -172,6 +172,18 @@ class TruthTableViewController: UIViewController {
                 resultVC.score = displayedAnswers.filter { $0.isCorrect }.count
                 resultVC.totalQuestions = totalSessionQuestions
                 resultVC.userAnswers = displayedAnswers
+                
+                if customTable != nil {
+                    resultVC.testMode = "custom_formula"
+                    resultVC.testDifficulty = "custom"
+                } else {
+                    resultVC.testMode = "truth_table"
+                    switch selectedDifficulty {
+                    case .easy: resultVC.testDifficulty = "easy"
+                    case .medium: resultVC.testDifficulty = "medium"
+                    case .hard: resultVC.testDifficulty = "hard"
+                    }
+                }
             }
         }
     }

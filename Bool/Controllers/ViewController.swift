@@ -8,6 +8,7 @@ class ViewController: UIViewController {
     @IBOutlet weak var startButton: UIButton!
     @IBOutlet weak var truthTableButton: UIButton!
     @IBOutlet weak var customFormulaButton: UIButton!
+    @IBOutlet weak var profileButton: UIButton!
     
     // MARK: - Lifecycle
     override func viewDidLoad() {
@@ -17,6 +18,7 @@ class ViewController: UIViewController {
         startButton?.layer.cornerRadius = 10
         truthTableButton?.layer.cornerRadius = 10
         customFormulaButton?.layer.cornerRadius = 10
+        profileButton?.layer.cornerRadius = 10
     }
     
     // MARK: - Navigation

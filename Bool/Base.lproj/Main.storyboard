@@ -91,6 +91,19 @@
                                     <segue destination="CF0-SC-sc1" kind="presentation" identifier="showCustomFormula" modalPresentationStyle="fullScreen" id="6C0-CF-sg1"/>
                                 </connections>
                             </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="PRF-BT-btn">
+                                <rect key="frame" x="103" y="542" width="187" height="51"/>
+                                <color key="backgroundColor" name="AccentColor"/>
+                                <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="Профиль" titleAlignment="center">
+                                    <fontDescription key="titleFontDescription" name="Copperplate" family="Copperplate" pointSize="24"/>
+                                    <color key="baseForegroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <segue destination="PRF-SC-sc1" kind="presentation" identifier="showProfile" modalPresentationStyle="fullScreen" id="PRF-SG-sg1"/>
+                                </connections>
+                            </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="751" usesAttributedText="YES" lineBreakMode="tailTruncation" numberOfLines="3" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="R3h-gS-k2c">
                                 <rect key="frame" x="39.666666666666657" y="121" width="314" height="107"/>
                                 <attributedString key="attributedText">
@@ -198,11 +211,16 @@
                             <constraint firstItem="6C0-CF-btn" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="VC-c26"/>
                             <constraint firstItem="6C0-CF-btn" firstAttribute="width" constant="187" id="VC-c27"/>
                             <constraint firstItem="6C0-CF-btn" firstAttribute="height" constant="51" id="VC-c28"/>
+                            <constraint firstItem="PRF-BT-btn" firstAttribute="top" secondItem="6C0-CF-btn" secondAttribute="bottom" constant="20" id="VC-c29"/>
+                            <constraint firstItem="PRF-BT-btn" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="VC-c30"/>
+                            <constraint firstItem="PRF-BT-btn" firstAttribute="width" constant="187" id="VC-c31"/>
+                            <constraint firstItem="PRF-BT-btn" firstAttribute="height" constant="51" id="VC-c32"/>
                         </constraints>
                     </view>
                     <connections>
                         <outlet property="customFormulaButton" destination="6C0-CF-btn" id="6C0-CF-out"/>
                         <outlet property="difficultySegmentedControl" destination="TFz-tB-gLh" id="1tN-kZ-jPR"/>
+                        <outlet property="profileButton" destination="PRF-BT-btn" id="PRF-OU-out"/>
                         <outlet property="startButton" destination="E2t-CF-gpV" id="FfC-lH-Ne2"/>
                         <outlet property="theoryButton" destination="nev-4y-Ei2" id="wIZ-hR-imT"/>
                         <outlet property="truthTableButton" destination="6B0-TT-btn" id="6B0-TT-out"/>
@@ -1129,6 +1147,21 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="CF0-SC-rsp" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="-407" y="1130"/>
+        </scene>
+        <!--Profile View Controller-->
+        <scene sceneID="PRF-SC-ide">
+            <objects>
+                <viewController storyboardIdentifier="ProfileViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="PRF-SC-sc1" customClass="ProfileViewController" customModule="Bool" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="PRF-VW-vw1">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="PRF-SA-sa1"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="PRF-FR-fr1" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="384" y="1050"/>
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
