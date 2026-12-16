@@ -19,7 +19,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <segmentedControl opaque="NO" contentMode="scaleToFill" verticalCompressionResistancePriority="751" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="TFz-tB-gLh">
-                                <rect key="frame" x="94" y="726" width="205" height="32"/>
+                                <rect key="frame" x="94" y="726" width="205" height="33"/>
                                 <color key="backgroundColor" name="AccentColor"/>
                                 <segments>
                                     <segment title="1"/>
@@ -1172,23 +1172,23 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="PRF-VW-prof">
-                                <rect key="frame" x="16" y="117.33333333333331" width="361" height="684.66666666666674"/>
+                                <rect key="frame" x="16" y="83" width="361" height="687"/>
                                 <subviews>
                                     <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="PRF-TV-hist">
-                                        <rect key="frame" x="0.0" y="72.333333333333314" width="361" height="612.33333333333348"/>
+                                        <rect key="frame" x="0.0" y="72" width="361" height="607"/>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                     </tableView>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="PRF-VW-card">
                                         <rect key="frame" x="0.0" y="0.0" width="361" height="32"/>
                                         <subviews>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.59999999999999998" translatesAutoresizingMaskIntoConstraints="NO" id="PRF-LB-user">
-                                                <rect key="frame" x="12" y="12.000000000000014" width="0.0" height="0.0"/>
+                                                <rect key="frame" x="12" y="12" width="0.0" height="0.0"/>
                                                 <fontDescription key="fontDescription" name="Copperplate-Bold" family="Copperplate" pointSize="18"/>
                                                 <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="PRF-LB-stats">
-                                                <rect key="frame" x="12" y="20.000000000000014" width="337" height="0.0"/>
+                                                <rect key="frame" x="12" y="20" width="337" height="0.0"/>
                                                 <fontDescription key="fontDescription" name="Copperplate" family="Copperplate" pointSize="14"/>
                                                 <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <nil key="highlightedColor"/>
@@ -1216,11 +1216,15 @@
                                         </constraints>
                                     </view>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="История последних решений" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.59999999999999998" translatesAutoresizingMaskIntoConstraints="NO" id="PRF-LB-hist">
-                                        <rect key="frame" x="4" y="48.000000000000014" width="353" height="16.333333333333329"/>
+                                        <rect key="frame" x="4" y="48" width="353" height="16.333333333333329"/>
                                         <fontDescription key="fontDescription" name="Copperplate-Bold" family="Copperplate" pointSize="16"/>
                                         <color key="textColor" name="AccentColor"/>
                                         <nil key="highlightedColor"/>
                                     </label>
+                                    <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" fixedFrame="YES" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="PRF-AI-act">
+                                        <rect key="frame" x="170" y="26" width="20" height="19.999999999999996"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                    </activityIndicatorView>
                                 </subviews>
                                 <constraints>
                                     <constraint firstItem="PRF-VW-card" firstAttribute="top" secondItem="PRF-VW-prof" secondAttribute="top" id="PRF-C44"/>
@@ -1232,42 +1236,78 @@
                                     <constraint firstItem="PRF-TV-hist" firstAttribute="top" secondItem="PRF-LB-hist" secondAttribute="bottom" constant="8" id="PRF-C59"/>
                                     <constraint firstItem="PRF-TV-hist" firstAttribute="leading" secondItem="PRF-VW-prof" secondAttribute="leading" id="PRF-C60"/>
                                     <constraint firstItem="PRF-TV-hist" firstAttribute="trailing" secondItem="PRF-VW-prof" secondAttribute="trailing" id="PRF-C61"/>
-                                    <constraint firstItem="PRF-TV-hist" firstAttribute="bottom" secondItem="PRF-VW-prof" secondAttribute="bottom" id="PRF-C62"/>
+                                    <constraint firstItem="PRF-TV-hist" firstAttribute="bottom" secondItem="PRF-VW-prof" secondAttribute="bottom" constant="-8" id="PRF-C62"/>
                                 </constraints>
                             </view>
                             <button opaque="NO" contentMode="scaleToFill" horizontalCompressionResistancePriority="751" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="PRF-BT-back" customClass="AppButton" customModule="Bool" customModuleProvider="target">
-                                <rect key="frame" x="16" y="71" width="74.666666666666671" height="30.333333333333329"/>
+                                <rect key="frame" x="16" y="11.999999999999998" width="74.666666666666671" height="30.333333333333329"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Назад">
                                     <fontDescription key="titleFontDescription" name="Copperplate" family="Copperplate" pointSize="16"/>
                                     <color key="baseForegroundColor" red="0.0" green="0.46000000000000002" blue="0.89000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 </buttonConfiguration>
                             </button>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="Личный кабинет" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="YES" minimumScaleFactor="0.59999999999999998" translatesAutoresizingMaskIntoConstraints="NO" id="PRF-LB-title">
-                                <rect key="frame" x="99" y="75" width="195" height="22.333333333333329"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="Личный кабинет" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.59999999999999998" translatesAutoresizingMaskIntoConstraints="NO" id="PRF-LB-title">
+                                <rect key="frame" x="99" y="52" width="195" height="22.333333333333329"/>
                                 <fontDescription key="fontDescription" name="Copperplate-Bold" family="Copperplate" pointSize="22"/>
                                 <color key="textColor" name="AccentColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="PRF-AI-act">
-                                <rect key="frame" x="357" y="76.333333333333329" width="20" height="20"/>
-                            </activityIndicatorView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="PRF-VW-srv">
+                                <rect key="frame" x="16" y="782" width="361" height="62"/>
+                                <subviews>
+                                    <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" horizontalHuggingPriority="249" horizontalCompressionResistancePriority="749" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="PRF-TF-url">
+                                        <rect key="frame" x="8" y="8" width="269.66666666666669" height="42"/>
+                                        <fontDescription key="fontDescription" name="Copperplate" family="Copperplate" pointSize="12"/>
+                                        <textInputTraits key="textInputTraits" autocorrectionType="no"/>
+                                    </textField>
+                                    <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="PRF-BT-chk" customClass="AppButton" customModule="Bool" customModuleProvider="target">
+                                        <rect key="frame" x="285.66666666666669" y="11" width="67.333333333333329" height="36"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="Связь">
+                                            <fontDescription key="titleFontDescription" name="Copperplate-Bold" family="Copperplate" pointSize="14"/>
+                                            <color key="baseForegroundColor" red="0.0" green="0.46000000000000002" blue="0.89000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        </buttonConfiguration>
+                                    </button>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.59999999999999998" translatesAutoresizingMaskIntoConstraints="NO" id="PRF-LB-sts">
+                                        <rect key="frame" x="8" y="54" width="345" height="0.0"/>
+                                        <fontDescription key="fontDescription" name="Copperplate" family="Copperplate" pointSize="11"/>
+                                        <color key="textColor" systemColor="systemGrayColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemGray6Color"/>
+                                <constraints>
+                                    <constraint firstItem="PRF-TF-url" firstAttribute="top" secondItem="PRF-VW-srv" secondAttribute="top" constant="8" id="PRF-C10"/>
+                                    <constraint firstItem="PRF-TF-url" firstAttribute="leading" secondItem="PRF-VW-srv" secondAttribute="leading" constant="8" id="PRF-C11"/>
+                                    <constraint firstItem="PRF-TF-url" firstAttribute="trailing" secondItem="PRF-BT-chk" secondAttribute="leading" constant="-8" id="PRF-C12"/>
+                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="62" id="PRF-C13"/>
+                                    <constraint firstItem="PRF-BT-chk" firstAttribute="centerY" secondItem="PRF-TF-url" secondAttribute="centerY" id="PRF-C14"/>
+                                    <constraint firstItem="PRF-BT-chk" firstAttribute="trailing" secondItem="PRF-VW-srv" secondAttribute="trailing" constant="-8" id="PRF-C15"/>
+                                    <constraint firstItem="PRF-TF-url" firstAttribute="height" constant="42" id="PRF-C16"/>
+                                    <constraint firstItem="PRF-BT-chk" firstAttribute="height" constant="36" id="PRF-C16B"/>
+                                    <constraint firstItem="PRF-LB-sts" firstAttribute="top" secondItem="PRF-TF-url" secondAttribute="bottom" constant="4" id="PRF-C17"/>
+                                    <constraint firstItem="PRF-LB-sts" firstAttribute="leading" secondItem="PRF-VW-srv" secondAttribute="leading" constant="8" id="PRF-C18"/>
+                                    <constraint firstItem="PRF-LB-sts" firstAttribute="trailing" secondItem="PRF-VW-srv" secondAttribute="trailing" constant="-8" id="PRF-C19"/>
+                                    <constraint firstAttribute="bottom" secondItem="PRF-LB-sts" secondAttribute="bottom" constant="8" id="PRF-C20"/>
+                                </constraints>
+                            </view>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="PRF-SA-sa1"/>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
                             <constraint firstItem="PRF-BT-back" firstAttribute="top" secondItem="PRF-SA-sa1" secondAttribute="top" constant="12" id="PRF-C01"/>
                             <constraint firstItem="PRF-BT-back" firstAttribute="leading" secondItem="PRF-SA-sa1" secondAttribute="leading" constant="16" id="PRF-C02"/>
-                            <constraint firstItem="PRF-LB-title" firstAttribute="centerY" secondItem="PRF-BT-back" secondAttribute="centerY" id="PRF-C03"/>
+                            <constraint firstItem="PRF-LB-title" firstAttribute="centerY" secondItem="PRF-BT-back" secondAttribute="centerY" constant="35.999999999999993" id="PRF-C03"/>
                             <constraint firstItem="PRF-LB-title" firstAttribute="centerX" secondItem="PRF-VW-vw1" secondAttribute="centerX" id="PRF-C04"/>
-                            <constraint firstItem="PRF-AI-act" firstAttribute="centerY" secondItem="PRF-BT-back" secondAttribute="centerY" id="PRF-C05"/>
-                            <constraint firstItem="PRF-AI-act" firstAttribute="trailing" secondItem="PRF-SA-sa1" secondAttribute="trailing" constant="-16" id="PRF-C06"/>
-                            <constraint firstItem="PRF-VW-prof" firstAttribute="top" secondItem="PRF-BT-back" secondAttribute="bottom" constant="16" id="PRF-C40"/>
+                            <constraint firstItem="PRF-VW-srv" firstAttribute="leading" secondItem="PRF-SA-sa1" secondAttribute="leading" constant="16" id="PRF-C07"/>
+                            <constraint firstItem="PRF-VW-srv" firstAttribute="trailing" secondItem="PRF-SA-sa1" secondAttribute="trailing" constant="-16" id="PRF-C08"/>
+                            <constraint firstItem="PRF-SA-sa1" firstAttribute="bottom" secondItem="PRF-VW-srv" secondAttribute="bottom" constant="8" identifier="serverCardBottom" id="PRF-C09"/>
+                            <constraint firstItem="PRF-VW-prof" firstAttribute="top" secondItem="PRF-BT-back" secondAttribute="bottom" constant="40.666666666666671" id="PRF-C40"/>
                             <constraint firstItem="PRF-VW-prof" firstAttribute="leading" secondItem="PRF-SA-sa1" secondAttribute="leading" constant="16" id="PRF-C41"/>
                             <constraint firstItem="PRF-VW-prof" firstAttribute="trailing" secondItem="PRF-SA-sa1" secondAttribute="trailing" constant="-16" id="PRF-C42"/>
-                            <constraint firstItem="PRF-SA-sa1" firstAttribute="bottom" secondItem="PRF-VW-prof" secondAttribute="bottom" constant="16" id="PRF-C43"/>
+                            <constraint firstItem="PRF-VW-prof" firstAttribute="bottom" secondItem="PRF-VW-srv" secondAttribute="top" constant="-12" id="PRF-C43"/>
                             <constraint firstItem="PRF-BT-back" firstAttribute="trailing" relation="lessThanOrEqual" secondItem="PRF-LB-title" secondAttribute="leading" constant="-8" id="PRF-C63"/>
-                            <constraint firstItem="PRF-LB-title" firstAttribute="trailing" relation="lessThanOrEqual" secondItem="PRF-AI-act" secondAttribute="leading" constant="-8" id="PRF-C64"/>
                         </constraints>
                     </view>
                     <connections>
@@ -1277,6 +1317,10 @@
                         <outlet property="historyTitleLabel" destination="PRF-LB-hist" id="PRF-OL-hist"/>
                         <outlet property="logoutButton" destination="PRF-BT-out" id="PRF-OL-out"/>
                         <outlet property="profileContainerView" destination="PRF-VW-prof" id="PRF-OL-prof"/>
+                        <outlet property="serverCardView" destination="PRF-VW-srv" id="PRF-OL-srv"/>
+                        <outlet property="serverCheckButton" destination="PRF-BT-chk" id="PRF-OL-chk"/>
+                        <outlet property="serverStatusLabel" destination="PRF-LB-sts" id="PRF-OL-sts"/>
+                        <outlet property="serverUrlField" destination="PRF-TF-url" id="PRF-OL-url"/>
                         <outlet property="statsSummaryLabel" destination="PRF-LB-stats" id="PRF-OL-stats"/>
                         <outlet property="titleLabel" destination="PRF-LB-title" id="PRF-OL-title"/>
                         <outlet property="userCardView" destination="PRF-VW-card" id="PRF-OL-card"/>
@@ -1296,7 +1340,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="AUT-VW-srv">
-                                <rect key="frame" x="16" y="748" width="361" height="62"/>
+                                <rect key="frame" x="16" y="782" width="361" height="62"/>
                                 <subviews>
                                     <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" horizontalHuggingPriority="249" horizontalCompressionResistancePriority="749" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="AUT-TF-url">
                                         <rect key="frame" x="8" y="8" width="269.66666666666669" height="42"/>
@@ -1335,7 +1379,7 @@
                                 </constraints>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="AUT-VW-auth">
-                                <rect key="frame" x="20" y="131.33333333333334" width="353" height="232"/>
+                                <rect key="frame" x="20" y="81" width="353" height="222"/>
                                 <subviews>
                                     <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="AUT-SC-seg">
                                         <rect key="frame" x="16" y="16" width="321" height="32"/>
@@ -1345,17 +1389,17 @@
                                         </segments>
                                     </segmentedControl>
                                     <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Имя студента / логин" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="AUT-TF-user">
-                                        <rect key="frame" x="16" y="64" width="321" height="40"/>
+                                        <rect key="frame" x="16" y="63" width="321" height="40"/>
                                         <fontDescription key="fontDescription" name="Copperplate" family="Copperplate" pointSize="15"/>
                                         <textInputTraits key="textInputTraits" autocorrectionType="no"/>
                                     </textField>
                                     <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Пароль" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="AUT-TF-pass">
-                                        <rect key="frame" x="16" y="116" width="321" height="40"/>
+                                        <rect key="frame" x="16" y="115" width="321" height="40"/>
                                         <fontDescription key="fontDescription" name="Copperplate" family="Copperplate" pointSize="15"/>
                                         <textInputTraits key="textInputTraits" secureTextEntry="YES"/>
                                     </textField>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AUT-BT-auth" customClass="AppButton" customModule="Bool" customModuleProvider="target">
-                                        <rect key="frame" x="16" y="172" width="321" height="44"/>
+                                        <rect key="frame" x="16" y="171" width="321" height="44"/>
                                         <color key="backgroundColor" name="AccentColor"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="44" id="AUT-C38"/>
@@ -1366,6 +1410,10 @@
                                             <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         </buttonConfiguration>
                                     </button>
+                                    <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" fixedFrame="YES" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="AUT-AI-act">
+                                        <rect key="frame" x="166" y="87" width="20" height="19.999999999999996"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                    </activityIndicatorView>
                                 </subviews>
                                 <color key="backgroundColor" systemColor="systemGray6Color"/>
                                 <constraints>
@@ -1383,44 +1431,38 @@
                                     <constraint firstItem="AUT-BT-auth" firstAttribute="top" secondItem="AUT-TF-pass" secondAttribute="bottom" constant="16" id="AUT-C35"/>
                                     <constraint firstItem="AUT-BT-auth" firstAttribute="leading" secondItem="AUT-VW-auth" secondAttribute="leading" constant="16" id="AUT-C36"/>
                                     <constraint firstItem="AUT-BT-auth" firstAttribute="trailing" secondItem="AUT-VW-auth" secondAttribute="trailing" constant="-16" id="AUT-C37"/>
-                                    <constraint firstAttribute="bottom" secondItem="AUT-BT-auth" secondAttribute="bottom" constant="16" id="AUT-C39"/>
+                                    <constraint firstAttribute="bottom" secondItem="AUT-BT-auth" secondAttribute="bottom" constant="7" id="AUT-C39"/>
                                 </constraints>
                             </view>
                             <button opaque="NO" contentMode="scaleToFill" horizontalCompressionResistancePriority="751" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AUT-BT-back" customClass="AppButton" customModule="Bool" customModuleProvider="target">
-                                <rect key="frame" x="16" y="71" width="74.666666666666671" height="30.333333333333329"/>
+                                <rect key="frame" x="16" y="11.999999999999998" width="74.666666666666671" height="30.333333333333329"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Назад">
                                     <fontDescription key="titleFontDescription" name="Copperplate" family="Copperplate" pointSize="16"/>
                                     <color key="baseForegroundColor" red="0.0" green="0.46000000000000002" blue="0.89000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 </buttonConfiguration>
                             </button>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="Вход в аккаунт" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="YES" minimumScaleFactor="0.59999999999999998" translatesAutoresizingMaskIntoConstraints="NO" id="AUT-LB-title">
-                                <rect key="frame" x="105.66666666666667" y="75" width="181.66666666666663" height="22.333333333333329"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="Вход в аккаунт" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.59999999999999998" translatesAutoresizingMaskIntoConstraints="NO" id="AUT-LB-title">
+                                <rect key="frame" x="105.66666666666667" y="51" width="181.66666666666663" height="22.333333333333329"/>
                                 <fontDescription key="fontDescription" name="Copperplate-Bold" family="Copperplate" pointSize="22"/>
                                 <color key="textColor" name="AccentColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="AUT-AI-act">
-                                <rect key="frame" x="357" y="76.333333333333329" width="20" height="20"/>
-                            </activityIndicatorView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="AUT-SA-sa1"/>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
                             <constraint firstItem="AUT-BT-back" firstAttribute="top" secondItem="AUT-SA-sa1" secondAttribute="top" constant="12" id="AUT-C01"/>
                             <constraint firstItem="AUT-BT-back" firstAttribute="leading" secondItem="AUT-SA-sa1" secondAttribute="leading" constant="16" id="AUT-C02"/>
-                            <constraint firstItem="AUT-LB-title" firstAttribute="centerY" secondItem="AUT-BT-back" secondAttribute="centerY" id="AUT-C03"/>
+                            <constraint firstItem="AUT-LB-title" firstAttribute="centerY" secondItem="AUT-BT-back" secondAttribute="centerY" constant="35" id="AUT-C03"/>
                             <constraint firstItem="AUT-LB-title" firstAttribute="centerX" secondItem="AUT-VW-vw1" secondAttribute="centerX" id="AUT-C04"/>
-                            <constraint firstItem="AUT-AI-act" firstAttribute="centerY" secondItem="AUT-BT-back" secondAttribute="centerY" id="AUT-C05"/>
-                            <constraint firstItem="AUT-AI-act" firstAttribute="trailing" secondItem="AUT-SA-sa1" secondAttribute="trailing" constant="-16" id="AUT-C06"/>
                             <constraint firstItem="AUT-VW-srv" firstAttribute="leading" secondItem="AUT-SA-sa1" secondAttribute="leading" constant="16" id="AUT-C07"/>
                             <constraint firstItem="AUT-VW-srv" firstAttribute="trailing" secondItem="AUT-SA-sa1" secondAttribute="trailing" constant="-16" id="AUT-C08"/>
                             <constraint firstItem="AUT-SA-sa1" firstAttribute="bottom" secondItem="AUT-VW-srv" secondAttribute="bottom" constant="8" identifier="serverCardBottom" id="AUT-C09"/>
-                            <constraint firstItem="AUT-VW-auth" firstAttribute="top" secondItem="AUT-BT-back" secondAttribute="bottom" constant="30" id="AUT-C21"/>
+                            <constraint firstItem="AUT-VW-auth" firstAttribute="top" secondItem="AUT-BT-back" secondAttribute="bottom" constant="38.666666666666671" id="AUT-C21"/>
                             <constraint firstItem="AUT-VW-auth" firstAttribute="leading" secondItem="AUT-SA-sa1" secondAttribute="leading" constant="20" id="AUT-C22"/>
                             <constraint firstItem="AUT-VW-auth" firstAttribute="trailing" secondItem="AUT-SA-sa1" secondAttribute="trailing" constant="-20" id="AUT-C23"/>
                             <constraint firstItem="AUT-BT-back" firstAttribute="trailing" relation="lessThanOrEqual" secondItem="AUT-LB-title" secondAttribute="leading" constant="-8" id="AUT-C63"/>
-                            <constraint firstItem="AUT-LB-title" firstAttribute="trailing" relation="lessThanOrEqual" secondItem="AUT-AI-act" secondAttribute="leading" constant="-8" id="AUT-C64"/>
                         </constraints>
                     </view>
                     <connections>
@@ -1440,7 +1482,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="AUT-FR-fr1" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-250" y="-326"/>
+            <point key="canvasLocation" x="-251.14503816793894" y="-326.05633802816902"/>
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
