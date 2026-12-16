@@ -14,6 +14,7 @@ class ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         overrideUserInterfaceStyle = .light
+        AppFont.style(difficultySegmentedControl, size: 15)
         theoryButton?.layer.cornerRadius = 10
         startButton?.layer.cornerRadius = 10
         truthTableButton?.layer.cornerRadius = 10

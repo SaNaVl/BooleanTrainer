@@ -70,12 +70,14 @@ extension TheoryViewController: UITableViewDataSource, UITableViewDelegate {
         let topic = topics[indexPath.row]
         
         cell?.textLabel?.text = topic.title
-        cell?.textLabel?.font = UIFont(name: "Copperplate", size: 17) ?? UIFont.systemFont(ofSize: 17, weight: .semibold)
+        cell?.textLabel?.font = AppFont.bold(17)
         cell?.textLabel?.textColor = .black
         cell?.textLabel?.numberOfLines = 1
+        cell?.textLabel?.adjustsFontSizeToFitWidth = true
+        cell?.textLabel?.minimumScaleFactor = 0.7
         
         cell?.detailTextLabel?.text = topic.subtitle
-        cell?.detailTextLabel?.font = UIFont.systemFont(ofSize: 13, weight: .regular)
+        cell?.detailTextLabel?.font = AppFont.regular(13)
         cell?.detailTextLabel?.textColor = .systemGray
         cell?.detailTextLabel?.numberOfLines = 2
         

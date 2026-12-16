@@ -26,6 +26,7 @@ class TheoryDetailViewController: UIViewController {
         guard let topic = topic else { return }
         
         titleLabel?.text = topic.title
+        titleLabel?.numberOfLines = 1
         titleLabel?.adjustsFontSizeToFitWidth = true
         titleLabel?.minimumScaleFactor = 0.6
         
@@ -34,7 +35,7 @@ class TheoryDetailViewController: UIViewController {
         for (index, section) in topic.sections.enumerated() {
             // Заголовок подраздела
             let headingAttrs: [NSAttributedString.Key: Any] = [
-                .font: UIFont(name: "Copperplate", size: 19) ?? UIFont.systemFont(ofSize: 19, weight: .bold),
+                .font: AppFont.bold(19),
                 .foregroundColor: UIColor.black
             ]
             attributed.append(NSAttributedString(string: "\(section.heading)\n", attributes: headingAttrs))
@@ -45,7 +46,7 @@ class TheoryDetailViewController: UIViewController {
             paragraphStyle.paragraphSpacing = 10
             
             let bodyAttrs: [NSAttributedString.Key: Any] = [
-                .font: UIFont.systemFont(ofSize: 15, weight: .regular),
+                .font: AppFont.regular(15),
                 .foregroundColor: UIColor.darkGray,
                 .paragraphStyle: paragraphStyle
             ]
@@ -57,7 +58,7 @@ class TheoryDetailViewController: UIViewController {
                 formulaStyle.paragraphSpacing = 8
                 
                 let formulaAttrs: [NSAttributedString.Key: Any] = [
-                    .font: UIFont.monospacedSystemFont(ofSize: 15, weight: .bold),
+                    .font: AppFont.bold(15),
                     .foregroundColor: UIColor(named: "AccentColor") ?? .systemBlue,
                     .paragraphStyle: formulaStyle
                 ]
@@ -70,7 +71,7 @@ class TheoryDetailViewController: UIViewController {
                 exampleStyle.paragraphSpacing = 12
                 
                 let exampleAttrs: [NSAttributedString.Key: Any] = [
-                    .font: UIFont.italicSystemFont(ofSize: 14),
+                    .font: AppFont.regular(14),
                     .foregroundColor: UIColor.systemIndigo,
                     .paragraphStyle: exampleStyle
                 ]
@@ -81,7 +82,7 @@ class TheoryDetailViewController: UIViewController {
             if index < topic.sections.count - 1 {
                 attributed.append(NSAttributedString(string: "\n───────────────\n\n", attributes: [
                     .foregroundColor: UIColor.systemGray4,
-                    .font: UIFont.systemFont(ofSize: 12)
+                    .font: AppFont.regular(12)
                 ]))
             }
         }

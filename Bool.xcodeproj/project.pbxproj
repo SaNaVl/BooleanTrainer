@@ -23,6 +23,7 @@
 		6B0FC83E307E604000A3C030 /* TheoryDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B0FC83D307E604000A3C030 /* TheoryDetailViewController.swift */; };
 		6B0FC841307E604000A3C030 /* NetworkService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B0FC840307E604000A3C030 /* NetworkService.swift */; };
 		6B0FC843307E604000A3C030 /* ProfileViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B0FC842307E604000A3C030 /* ProfileViewController.swift */; };
+		6BAF00012F0000010000A001 /* AppStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BAF00022F0000010000A002 /* AppStyle.swift */; };
 		6B0FC845307E604000A3C030 /* NetworkServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B0FC844307E604000A3C030 /* NetworkServiceTests.swift */; };
 		6B8EC24B2F7BBD26005721A5 /* UserAnswer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B8EC24A2F7BBD26005721A5 /* UserAnswer.swift */; };
 		6B8EC24D2F7BC721005721A5 /* ResultViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B8EC24C2F7BC721005721A5 /* ResultViewController.swift */; };
@@ -69,6 +70,7 @@
 		6B0FC83D307E604000A3C030 /* TheoryDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TheoryDetailViewController.swift; sourceTree = "<group>"; };
 		6B0FC840307E604000A3C030 /* NetworkService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkService.swift; sourceTree = "<group>"; };
 		6B0FC842307E604000A3C030 /* ProfileViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewController.swift; sourceTree = "<group>"; };
+		6BAF00022F0000010000A002 /* AppStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStyle.swift; sourceTree = "<group>"; };
 		6B0FC844307E604000A3C030 /* NetworkServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkServiceTests.swift; sourceTree = "<group>"; };
 		6B8EC24A2F7BBD26005721A5 /* UserAnswer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserAnswer.swift; sourceTree = "<group>"; };
 		6B8EC24C2F7BC721005721A5 /* ResultViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultViewController.swift; sourceTree = "<group>"; };
@@ -157,27 +159,68 @@
 		6B8F43F82F47036900EC8B3B /* Bool */ = {
 			isa = PBXGroup;
 			children = (
-				6B8F43F92F47036900EC8B3B /* AppDelegate.swift */,
-				6B8F43FB2F47036900EC8B3B /* SceneDelegate.swift */,
+				6BAF01012F0000010000A101 /* App */,
 				6B8F44042F47036C00EC8B3B /* LaunchScreen.storyboard */,
 				6B8F44072F47036C00EC8B3B /* Info.plist */,
 				6B8F44022F47036C00EC8B3B /* Assets.xcassets */,
 				6B354E5E308A37C000EFDFBF /* Controllers */,
+				6BAF01022F0000010000A102 /* Logic */,
+				6BAF01032F0000010000A103 /* Models */,
+				6BAF01042F0000010000A104 /* Services */,
+				6BAF01052F0000010000A105 /* UI */,
 				6B8F43FF2F47036900EC8B3B /* Main.storyboard */,
-				6BFE06132F4DC17600A18247 /* QuestionBank.swift */,
-				6B8EC2502F7C087D005721A5 /* ExpressionGenerator.swift */,
-				6B8EC24E2F7BFBEB005721A5 /* TheoreticalQuestions.swift */,
-				6B8EC2522F7C0C45005721A5 /* LogicOperation.swift */,
-				6BFE06112F4DC0F600A18247 /* Question.swift */,
-				6B8EC24A2F7BBD26005721A5 /* UserAnswer.swift */,
-				6B0FC82D307E604000A3C030 /* ExpressionNode.swift */,
-				6B0FC831307E604000A3C030 /* TruthTable.swift */,
-				6B0FC837307E604000A3C030 /* ExpressionParser.swift */,
 				6B0FC839307E604000A3C030 /* theory.json */,
-				6B0FC83B307E604000A3C030 /* TheoryModel.swift */,
-				6B0FC840307E604000A3C030 /* NetworkService.swift */,
 			);
 			path = Bool;
+			sourceTree = "<group>";
+		};
+		6BAF01012F0000010000A101 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				6B8F43F92F47036900EC8B3B /* AppDelegate.swift */,
+				6B8F43FB2F47036900EC8B3B /* SceneDelegate.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		6BAF01022F0000010000A102 /* Logic */ = {
+			isa = PBXGroup;
+			children = (
+				6B0FC837307E604000A3C030 /* ExpressionParser.swift */,
+				6B8EC2502F7C087D005721A5 /* ExpressionGenerator.swift */,
+				6BFE06132F4DC17600A18247 /* QuestionBank.swift */,
+				6B8EC24E2F7BFBEB005721A5 /* TheoreticalQuestions.swift */,
+			);
+			path = Logic;
+			sourceTree = "<group>";
+		};
+		6BAF01032F0000010000A103 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				6B0FC82D307E604000A3C030 /* ExpressionNode.swift */,
+				6B8EC2522F7C0C45005721A5 /* LogicOperation.swift */,
+				6BFE06112F4DC0F600A18247 /* Question.swift */,
+				6B0FC83B307E604000A3C030 /* TheoryModel.swift */,
+				6B0FC831307E604000A3C030 /* TruthTable.swift */,
+				6B8EC24A2F7BBD26005721A5 /* UserAnswer.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		6BAF01042F0000010000A104 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				6B0FC840307E604000A3C030 /* NetworkService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		6BAF01052F0000010000A105 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				6BAF00022F0000010000A002 /* AppStyle.swift */,
+			);
+			path = UI;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -318,6 +361,7 @@
 				6B0FC83E307E604000A3C030 /* TheoryDetailViewController.swift in Sources */,
 				6B0FC841307E604000A3C030 /* NetworkService.swift in Sources */,
 				6B0FC843307E604000A3C030 /* ProfileViewController.swift in Sources */,
+				6BAF00012F0000010000A001 /* AppStyle.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

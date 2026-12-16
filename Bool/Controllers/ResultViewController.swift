@@ -68,6 +68,8 @@ extension ResultViewController: UITableViewDelegate, UITableViewDataSource {
         let answer = userAnswers[indexPath.row]
         
         cell.textLabel?.text = "Вопрос \(indexPath.row + 1): \(answer.questionText)"
+        cell.textLabel?.font = AppFont.regular(14)
+        cell.textLabel?.textColor = .black
         cell.textLabel?.numberOfLines = 0
         
         if answer.isCorrect {

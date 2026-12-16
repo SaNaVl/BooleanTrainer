@@ -98,6 +98,10 @@ class TruthTableViewController: UIViewController {
             difficultyLabel?.text = "Сложность: \(selectedDifficulty.description)"
         }
         expressionFormulaLabel?.text = "F = \(table.expressionString)"
+        expressionFormulaLabel?.font = AppFont.regular(20)
+        expressionFormulaLabel?.numberOfLines = 1
+        expressionFormulaLabel?.adjustsFontSizeToFitWidth = true
+        expressionFormulaLabel?.minimumScaleFactor = 0.5
         instructionLabel?.text = "Заполните столбец F для всех наборов:"
         
         actionButton?.setTitle("Ответить", for: .normal)
@@ -221,7 +225,7 @@ extension TruthTableViewController: UITableViewDataSource, UITableViewDelegate {
             let label = UILabel()
             label.text = String(v)
             label.textAlignment = .center
-            label.font = UIFont(name: "Copperplate", size: 17) ?? UIFont.systemFont(ofSize: 17, weight: .bold)
+            label.font = AppFont.bold(17)
             label.textColor = .black
             stack.addArrangedSubview(label)
         }
@@ -230,7 +234,7 @@ extension TruthTableViewController: UITableViewDataSource, UITableViewDelegate {
         let resultHeader = UILabel()
         resultHeader.text = "F"
         resultHeader.textAlignment = .center
-        resultHeader.font = UIFont(name: "Copperplate", size: 17) ?? UIFont.systemFont(ofSize: 17, weight: .bold)
+        resultHeader.font = AppFont.bold(17)
         resultHeader.textColor = UIColor(named: "AccentColor") ?? .systemBlue
         stack.addArrangedSubview(resultHeader)
         
@@ -326,6 +330,7 @@ class TruthTableRowCell: UITableViewCell {
         ])
         
         segmentedControl.addTarget(self, action: #selector(segmentValueChanged), for: .valueChanged)
+        AppFont.style(segmentedControl, size: 16)
     }
     
     required init?(coder: NSCoder) {
@@ -341,6 +346,7 @@ class TruthTableRowCell: UITableViewCell {
         ])
         
         segmentedControl.addTarget(self, action: #selector(segmentValueChanged), for: .valueChanged)
+        AppFont.style(segmentedControl, size: 16)
     }
     
     @objc private func segmentValueChanged() {
@@ -368,7 +374,7 @@ class TruthTableRowCell: UITableViewCell {
             let val = (row.inputs[v] ?? false) ? "1" : "0"
             label.text = val
             label.textAlignment = .center
-            label.font = UIFont(name: "Copperplate", size: 18) ?? UIFont.systemFont(ofSize: 18)
+            label.font = AppFont.regular(18)
             label.textColor = .black
             stackView.addArrangedSubview(label)
         }

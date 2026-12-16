@@ -192,6 +192,8 @@ extension TrainerViewController: UITableViewDelegate, UITableViewDataSource {
         
         let option = questions[currentQuestionIndex].options[indexPath.row]
         cell.textLabel?.text = option
+        cell.textLabel?.font = AppFont.regular(16)
+        cell.textLabel?.textColor = .black
         cell.textLabel?.numberOfLines = 0 // Разрешаем многострочный текст
         cell.textLabel?.lineBreakMode = .byWordWrapping // Перенос по словам
         cell.accessoryType = (indexPath.row == selectedAnswerIndex) ? .checkmark : .none

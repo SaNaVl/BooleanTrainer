@@ -34,6 +34,7 @@ class CustomFormulaViewController: UIViewController {
     private func setupStyling() {
         exitButton?.layer.cornerRadius = 10
         buildTableButton?.layer.cornerRadius = 10
+        errorLabel?.numberOfLines = 0
         
         formulaContainerView?.layer.cornerRadius = 12
         formulaContainerView?.layer.borderWidth = 1
@@ -83,6 +84,11 @@ class CustomFormulaViewController: UIViewController {
         }
     }
     
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        updateFormulaFont()
+    }
+
     private func updateFormulaDisplay() {
         guard let formulaLabel = formulaLabel else { return }
         if formulaText.isEmpty {
@@ -92,6 +98,34 @@ class CustomFormulaViewController: UIViewController {
             formulaLabel.text = formulaText
             formulaLabel.textColor = .black
         }
+        formulaLabel.lineBreakMode = .byWordWrapping
+        updateFormulaFont()
+    }
+
+    /// Подбирает размер шрифта формулы, чтобы она целиком помещалась в рамке.
+    private func updateFormulaFont() {
+        guard let formulaLabel = formulaLabel else { return }
+        let text = formulaLabel.text ?? ""
+        let availableWidth = formulaLabel.bounds.width > 0
+            ? formulaLabel.bounds.width
+            : max(view.bounds.width - 64, 240)
+        let availableHeight = formulaLabel.bounds.height > 0 ? formulaLabel.bounds.height : 52
+
+        var size: CGFloat = 22
+        while size > 9 {
+            let font = AppFont.regular(size)
+            let rect = (text as NSString).boundingRect(
+                with: CGSize(width: availableWidth, height: .greatestFiniteMagnitude),
+                options: [.usesLineFragmentOrigin, .usesFontLeading],
+                attributes: [.font: font],
+                context: nil
+            )
+            if ceil(rect.height) <= availableHeight {
+                break
+            }
+            size -= 1
+        }
+        formulaLabel.font = AppFont.regular(size)
     }
     
     // MARK: - IBActions
